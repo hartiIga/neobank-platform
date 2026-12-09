@@ -1,7 +1,7 @@
-package com.example.accountservice.controller;
+package com.neobank.accountservice.controller;
 
-import com.example.accountservice.dto.AccountRequest;
-import com.example.accountservice.service.AccountService;
+import com.neobank.accountservice.dto.AccountRequest;
+import com.neobank.accountservice.service.AccountService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

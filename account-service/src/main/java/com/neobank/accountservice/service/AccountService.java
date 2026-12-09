@@ -1,9 +1,9 @@
-package com.example.accountservice.service;
+package com.neobank.accountservice.service;
 
-import com.example.accountservice.dto.AccountRequest;
-import com.example.accountservice.dto.AccountResponse;
-import com.example.accountservice.entity.AccountEntity;
-import com.example.accountservice.repository.AccountRepository;
+import com.neobank.accountservice.dto.AccountRequest;
+import com.neobank.accountservice.dto.AccountResponse;
+import com.neobank.accountservice.entity.AccountEntity;
+import com.neobank.accountservice.repository.AccountRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
-package com.example.accountservice.entity;
+package com.neobank.accountservice.entity;
 
-import com.example.accountservice.enums.AccountStatus;
+import com.neobank.accountservice.enums.AccountStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

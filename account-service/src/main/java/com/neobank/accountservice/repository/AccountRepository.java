@@ -1,6 +1,6 @@
-package com.example.accountservice.repository;
+package com.neobank.accountservice.repository;
 
-import com.example.accountservice.entity.AccountEntity;
+import com.neobank.accountservice.entity.AccountEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

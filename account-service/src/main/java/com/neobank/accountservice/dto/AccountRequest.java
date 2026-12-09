@@ -1,7 +1,7 @@
-package com.example.accountservice.dto;
+package com.neobank.accountservice.dto;
 
-import com.example.accountservice.enums.AccountStatus;
-import com.example.accountservice.validator.ValueOfEnum;
+import com.neobank.accountservice.enums.AccountStatus;
+import com.neobank.accountservice.validator.ValueOfEnum;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import jakarta.validation.constraints.Max;
