@@ -2,14 +2,17 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
+<!--    BOM (Bill of Materials)-->
+
+<!--    tells Maven which XML schema/format version the pom.xml file itself uses — so Maven knows how to parse it-->
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.example</groupId>
-    <artifactId>exos-parent</artifactId>
+    <groupId>com.neobank</groupId>
+    <artifactId>neobank-parent</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>exos-parent</name>
-    <description>exos-parent</description>
-    <packaging>pom</packaging>
+    <name>neobank-parent</name>
+    <description>NeoBank Multi-Module Banking Platform</description>
+    <packaging>pom</packaging><!-- tells Maven: This project produces no .jar or .war — its only output is the pom.xml file itself -->
 
     <modules>
         <module>account-service</module>
@@ -21,8 +24,13 @@
         <maven.compiler.target>21</maven.compiler.target>
         <spring-boot.version>4.1.2</spring-boot.version>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
+        <!-- Explicit version so maven-compiler-plugin can reference Lombok -->
+        <lombok.version>1.18.38</lombok.version>
+        <!-- Bridge allowing MapStruct to see Lombok-generated getters/setters -->
+        <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
     </properties>
 
+    <!-- Central version management (BOM): child modules declare dependencies WITHOUT repeating versions -->
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -42,10 +50,59 @@
     </dependencyManagement>
 
     <build>
+
+        <!-- Defines versions & default config WITHOUT running them on every module -->
+        <pluginManagement>
+            <plugins>
+                <!-- this plugin packages a module into an executable fat JAR by looking for a @SpringBootApplication main()-->
+                <!-- only runnable microservices should activate it-->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <!-- Locks the plugin version to match our Spring Boot version -->
+                    <version>${spring-boot.version}</version>
+                    <executions>
+                        <execution>
+                            <!-- Builds the executable fat JAR during 'mvn package' / 'mvn verify' -->
+                            <goals>
+                                <goal>repackage</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <!-- plugins:   actively runs on ALL child modules -->
+        <!--            Anything inside <build><plugins> in a parent POM is forced to execute on every child module-->
         <plugins>
             <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <!-- ...your Lombok + MapStruct config... -->
+                <configuration>
+                    <!-- Preserves parameter names in bytecode for Spring MVC & Jackson -->
+                    <parameters>true</parameters>
+                    <!-- Order matters: Lombok runs first, binding bridges it, then MapStruct runs -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>${lombok-mapstruct-binding.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${org.mapstruct.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
             </plugin>
         </plugins>
     </build>

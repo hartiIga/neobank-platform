@@ -1,0 +1,47 @@
+# Name displayed in the "Actions" tab on GitHub
+name: NeoBank CI
+
+# Triggers: when should this pipeline run?
+on:
+  push:
+    # Run whenever code lands on main (e.g., after a PR merge)
+    branches: [ "main" ]
+  pull_request:
+    # Run on every Pull Request targeting main (and on every new commit pushed to that PR)
+    branches: [ "main" ]
+
+# Concurrency: if you push twice quickly on the same PR, cancel the old outdated run to save time
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    # Friendly name shown in the PR checks list
+    name: Build & Verify (Java 21)
+    # Spin up a fresh Ubuntu Linux virtual machine
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Clone your repository onto the runner VM
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Install JDK 21 (Eclipse Temurin) and cache ~/.m2 Maven dependencies so future builds are fast
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      # 3. Senior Windows->Linux gotcha!
+      # On Windows, Git often commits 'mvnw' without Linux execute permissions (+x).
+      # Without this line, Ubuntu fails with "Permission denied: ./mvnw".
+      - name: Grant execute permission to Maven Wrapper
+        run: chmod +x mvnw
+
+      # 4. Compile code + run ALL unit & integration tests
+      # -B (batch mode) disables interactive prompts and noisy progress bars in CI logs
+      - name: Build and verify with Maven
+        run: ./mvnw -B verify
