@@ -1,4 +1,4 @@
-package com.example.accountservice.enums;
+package com.neobank.accountservice.enums;
 
 public enum AccountStatus {
     ACTIVE, SUSPENDED, CLOSED

@@ -1,4 +1,4 @@
-package com.example.accountservice.validator;
+package com.neobank.accountservice.validator;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
