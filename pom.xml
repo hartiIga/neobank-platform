@@ -28,6 +28,7 @@
         <lombok.version>1.18.38</lombok.version>
         <!-- Bridge allowing MapStruct to see Lombok-generated getters/setters -->
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+        <archunit.version>1.4.0</archunit.version>
     </properties>
 
     <!-- Central version management (BOM): child modules declare dependencies WITHOUT repeating versions -->
@@ -45,6 +46,13 @@
                 <groupId>org.mapstruct</groupId>
                 <artifactId>mapstruct</artifactId>
                 <version>${org.mapstruct.version}</version>
+            </dependency>
+
+            <!-- Locks ArchUnit's version centrally for all child modules -->
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit-junit5</artifactId>
+                <version>${archunit.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

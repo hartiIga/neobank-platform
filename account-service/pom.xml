@@ -54,6 +54,12 @@
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <!-- Test-only: enforces Clean Architecture rules during mvn test/verify -->
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

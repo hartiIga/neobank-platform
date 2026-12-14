@@ -3,13 +3,13 @@ package com.neobank.accountservice.service;
 import com.neobank.accountservice.dto.CreateAccountRequest;
 import com.neobank.accountservice.dto.AccountResponse;
 import com.neobank.accountservice.entity.AccountEntity;
+import com.neobank.accountservice.exception.AccountNotFoundException;
 import com.neobank.accountservice.mapper.AccountMapper;
 import com.neobank.accountservice.repository.AccountRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.UUID;
 
 
@@ -52,7 +52,7 @@ public class AccountService {
     @Transactional(readOnly = true)
     public AccountResponse getById(String id) {
         AccountEntity account = accountRepository.findById(id)
-                .orElseThrow(() ->  new NoSuchElementException("Account not found with id: " + id));
+                .orElseThrow(() ->  new AccountNotFoundException(id));
 
         return accountMapper.toResponse(account);
     }

@@ -1,6 +1,8 @@
 package com.neobank.accountservice.entity;
 
 import com.neobank.accountservice.enums.AccountStatus;
+import com.neobank.accountservice.exception.AccountInactiveException;
+import com.neobank.accountservice.exception.InsufficientFundsException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import org.hibernate.annotations.UuidGenerator;
@@ -59,7 +61,7 @@ public class AccountEntity {
     // Domain method: enforces banking invariants before adding money
     public void credit(BigDecimal amount) {
         if (this.status != AccountStatus.ACTIVE) {
-            throw new IllegalStateException("Cannot credit an account with status: " + this.status);
+            throw new AccountInactiveException(this.status);
         }
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Credit amount must be strictly positive");
@@ -69,13 +71,13 @@ public class AccountEntity {
 
     public void debit(BigDecimal amount) {
         if (this.status != AccountStatus.ACTIVE) {
-            throw new IllegalStateException("Cannot debit an account with status: " + this.status);
+            throw new AccountInactiveException(this.status);
         }
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Debit amount must be strictly positive");
         }
         if (this.balance.compareTo(amount) < 0) {
-            throw new IllegalStateException("Debit amount exceeds account balance");
+            throw new InsufficientFundsException(amount);
         }
         this.balance = this.balance.subtract(amount);
     }
