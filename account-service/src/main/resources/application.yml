@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: account-service
+
+  jpa:
+    # CRITICAL BANKING RULE: NEVER use 'update' in production!
+    # Flyway owns schema changes; Hibernate only VALIDATES that @Entity matches the SQL table.
+    hibernate:
+      ddl-auto: validate #will fail at startup if even one column name or type doesn't match
+      # performance rule: closes DB connection as soon as the @Transactional service finishes
+      # (prevents holding DB connections open while serializing JSON in the controller!)
+    open-in-view: false
+
+  flyway:
+    # Looks for versioned SQL files (V1__..., V2__...) in src/main/resources/db/migration/
+    enabled: true
+    locations: classpath:db/migration

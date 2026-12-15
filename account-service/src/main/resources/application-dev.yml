@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    # Uses env var if set, otherwise falls back to local Docker Postgres defaults
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/neobank_accounts}
+    username: ${DB_USERNAME:neobank}
+    password: ${DB_PASSWORD:neobank_dev_pass}
+
+  jpa:
+    # Helpful in dev to inspect the exact SQL queries Hibernate generates
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true

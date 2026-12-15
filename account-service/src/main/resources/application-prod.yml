@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    # No default fallbacks: in production, the app MUST fail fast if secrets aren't injected via env vars
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    show-sql: false

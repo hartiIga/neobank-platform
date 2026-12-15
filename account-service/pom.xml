@@ -60,6 +60,25 @@
             <!-- Test-only: enforces Clean Architecture rules during mvn test/verify -->
             <scope>test</scope>
         </dependency>
+        <!-- PostgreSQL JDBC driver: only needed at runtime when talking to the DB -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Spring Boot 4's modular Flyway starter: runs SQL migrations automatically on startup -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+
+        <!-- Required by Flyway 10+ to support PostgreSQL-specific SQL dialect -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>
