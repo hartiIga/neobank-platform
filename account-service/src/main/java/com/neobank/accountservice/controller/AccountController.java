@@ -2,6 +2,8 @@ package com.neobank.accountservice.controller;
 
 import com.neobank.accountservice.dto.AccountResponse;
 import com.neobank.accountservice.dto.CreateAccountRequest;
+import com.neobank.accountservice.dto.MoneyOperationRequest;
+import com.neobank.accountservice.dto.TransactionResponse;
 import com.neobank.accountservice.service.AccountService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -46,6 +48,31 @@ public class AccountController {
     public ResponseEntity<List<AccountResponse>> getAllAccounts() {
         return ResponseEntity.ok(accountService.getAll());
     }
+
+    @PostMapping("/{accountId}/deposit")
+    public ResponseEntity<TransactionResponse> deposit(
+            @PathVariable String accountId,
+            @RequestHeader("Idempotency-Key") String idempotencyKey,
+            @Valid @RequestBody MoneyOperationRequest request) {
+
+        return ResponseEntity.ok(accountService.deposit(accountId, request.amount(), idempotencyKey));
+    }
+
+    @PostMapping("/{accountId}/withdraw")
+    public ResponseEntity<TransactionResponse> withdraw(
+            @PathVariable String accountId,
+            @RequestHeader("Idempotency-Key") String idempotencyKey,
+            @Valid @RequestBody MoneyOperationRequest request) {
+
+        return ResponseEntity.ok(accountService.withdraw(accountId, request.amount(), idempotencyKey));
+    }
+
+    @GetMapping("/{accountId}/transactions")
+    public ResponseEntity<List<TransactionResponse>>    getTransactions(@PathVariable String accountId) {
+
+        return ResponseEntity.ok(accountService.getTransactions(accountId));
+    }
+
 
 }
 
